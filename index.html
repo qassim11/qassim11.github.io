@@ -100,18 +100,6 @@ details ul{padding-left:18px;margin:8px 0}
 <div class="foot"><span class="hint">Flows are total gas at 60 °F, 1 atm. Share is by gas flow, as in the Python pie.</span><button id="copy" type="button">Copy table</button></div>
 </section>
 <section class="sec" aria-label="Higher purity suggestion" id="sugSec"><h2>Suggestion: higher purity, lower cost</h2><div id="sug"></div></section>
-<details><summary>Method and data used</summary>
-<ul>
-<li>Same logic as <i>network_optimizer.py</i>: every ON/OFF set of units is tried. Step 1 finds the least SMR flow that meets the demand and the purity exactly. Step 2 finds the least blended cost with SMR held at that flow.</li>
-<li>Each plant runs at 40–100 % of its H₂ capacity: S-I 1342.6 kmol/h, Cu-Cl 760.8 kmol/h, Biomass 789.5–790.5 kmol/h (changes slightly with purity). 1 kmol/h = 0.020079 MMSCFD.</li>
-<li>One BAPCO SMR unit: 125 MMSCFD capacity, minimum 50 MMSCFD (40 % of 125). SMR cost 2.5 $/kg H₂ (Argus), purity 99.5 %.</li>
-<li>Plant cost vs purity: the Stage B least-OPEX points in the DATA table of <i>network_optimizer.py</i> (runs 1_S-I results_B_20261216_072315, 2_Cu-Cl results_B_20261216_074000, 3_Biomass results_B_20261216_074723), best monotonic fit as in the Python code. S-I: exponential, R² 0.9988, 99.642–99.946 %, about 5.551–5.553 $/kg. Cu-Cl: straight line between its 2 points, 99.750–99.935 %, about 5.509 $/kg. Biomass: exponential, R² 0.9998, 99.658–99.932 %, about 0.791–0.792 $/kg.</li>
-<li>Other options: the cheapest split for each other set of running units, and splits of the chosen units with one plant held at its maximum or minimum load. Only splits that cost more than the chosen one are shown, up to three, cheapest first.</li>
-<li>Suggestion: at the same demand, the optimizer is run again at every purity above the target (0.05 % steps, then 0.01 % steps within ±0.04 % of the best point and of the highest possible purity, as in the Python code). If one costs less than the target, the cheapest is shown below the chosen split. The target result itself is not changed.</li>
-<li>Note: the optimizer keeps SMR as low as possible first, then lowers the cost. Splits that use more SMR can cost less, because SMR (2.5 $/kg) is cheaper than S-I and Cu-Cl. Those are not shown as options.</li>
-<li>Checked against the Python optimizer in 17 cases (20–180 MMSCFD, 99.50–99.90 %), including the saved run at 104 MMSCFD, 99.6 % (3.3511 $/kg) and 70 MMSCFD at 99.55 % (2.7477 $/kg) and 99.62 % (2.4239 $/kg): the cost agrees to 0.0001 $/kg and the flows to 0.01 MMSCFD. Where the cost curve is almost flat, a plant’s purity can differ with no change in cost.</li>
-<li>Below 99.50 % nothing is possible: every unit makes at least 99.5 % H₂. Exactly 99.50 % is only SMR alone (50–125 MMSCFD).</li>
-</ul></details>
 </div>
 <script type="text/plain" id="solver">// ===== network optimizer (port of network_optimizer.py) =====
 const K=0.020079, MIN_LOAD=0.40, SMR_CAP=125, SMR_MIN=MIN_LOAD*SMR_CAP, SMR_COST=2.5, SMR_PUR=99.5;
