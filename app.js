@@ -17,7 +17,7 @@ function send2(m){if(busy2){pend2=m;return;}busy2=true;post2(m);}
 function done2(e){const d=e.data;if(cur&&d.id===cur.id){sug=d.r||null;renderSug();}if(pend2){const m=pend2;pend2=null;post2(m);}else busy2=false;}
 if(w2)w2.onmessage=done2;
 function post(m){if(local){const r=m.kind==="alt"?local.alternatives(m.D,m.T,m.opt):local.optimize(m.D,m.T);setTimeout(()=>done({data:{...m,r}}),0);}else worker.postMessage(m);}
-function send(D,T){const m={D,T,id:++reqId,kind:"opt"};if(busy){pending=m;return;}busy=true;$("status").textContent="Updatingâ€¦";post(m);}
+function send(D,T){const m={D,T,id:++reqId,kind:"opt"};if(busy){pending=m;return;}busy=true;$("status").textContent="Updating…";post(m);}
 function done(e){const d=e.data;
  if(d.kind==="opt"){cur=d;alts=null;sug=undefined;render();renderOpts();renderSug();if(d.r){const fr=feasRange(d.D);send2({D:d.D,T:d.T,id:d.id,kind:"hi",opt:d.r,hi:fr&&fr[2]});}}
  else if(cur&&d.id===cur.id){alts=d.r||[];renderOpts();}
@@ -29,7 +29,7 @@ function feasRange(D){let best=null;for(const r of FEAS)if(Math.abs(r[0]-D)<=0.5
 const dR=$("dR"),dN=$("dN"),pR=$("pR"),pN=$("pN");
 function inputs(){return{D:+dR.value,T:+pR.value};}
 function update(){const{D,T}=inputs();const fr=feasRange(D);
- $("range").innerHTML=fr&&fr[1]!=null?`Possible at ${f(D,1)} MMSCFD: ${fr[4]?fr[4].reduce((a,v,i)=>i%2?a:[...a,`${f(v,3)}â€“${f(fr[4][i+1],3)} %`],[]).join(" and "):`${f(fr[1],3)}â€“${f(fr[2],3)} %`}`+(fr[3]?" (or exactly 99.50 % with SMR alone)":""):`<span class="warn">No purity is possible at ${f(D,1)} MMSCFD</span>`;
+ $("range").innerHTML=fr&&fr[1]!=null?`Possible at ${f(D,1)} MMSCFD: ${fr[4]?fr[4].reduce((a,v,i)=>i%2?a:[...a,`${f(v,3)}–${f(fr[4][i+1],3)} %`],[]).join(" and "):`${f(fr[1],3)}–${f(fr[2],3)} %`}`+(fr[3]?" (or exactly 99.50 % with SMR alone)":""):`<span class="warn">No purity is possible at ${f(D,1)} MMSCFD</span>`;
  send(D,T);}
 function link(r,n){const sync=(a,b)=>{b.value=a.value;update();};r.addEventListener("input",()=>sync(r,n));
  n.addEventListener("change",()=>{let v=Math.min(+n.max,Math.max(+n.min,+n.value||+n.min));n.value=v;r.value=v;update();});}
@@ -48,7 +48,7 @@ function render(){const R=rows(),{D,T}=cur;
   animate([0,0,0,0],true);return;}
  const smr=R[3].on?R[3].F:0,three=D-smr;
  $("title").textContent=smr>0?`SMR supplies ${f(smr/D*100,1)} % of ${f(D,1)} MMSCFD at ${f(T,2)} %`:`The three plants meet ${f(D,1)} MMSCFD at ${f(T,2)} % with no SMR`;
- $("kpis").innerHTML=[[`${f(cur.r.cost,3)}`,"$/kg Hâ‚‚, blended cost"],[`${f(three,2)}`,`MMSCFD from S-I, Cu-Cl, Biomass (${f(three/D*100,1)} %)`],[`${f(smr,2)}`,"MMSCFD from SMR (min 50 when on)"]]
+ $("kpis").innerHTML=[[`${f(cur.r.cost,3)}`,"$/kg H₂, blended cost"],[`${f(three,2)}`,`MMSCFD from S-I, Cu-Cl, Biomass (${f(three/D*100,1)} %)`],[`${f(smr,2)}`,"MMSCFD from SMR (min 50 when on)"]]
   .map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
  $("tbl").tBodies[0].innerHTML=R.map(r=>r.on?`<tr><td><span class="sw" style="background:var(${VAR[r.n]})"></span>${r.n}</td><td>${f(r.F,2)}</td><td>${f(r.p,3)}</td><td>${f(r.share,1)}</td><td>${f(r.load,1)}</td><td>${f(r.c,3)}</td></tr>`
   :`<tr class="off"><td><span class="sw" style="background:var(${VAR[r.n]})"></span>${r.n}</td><td>off</td><td></td><td>0.0</td><td></td><td></td></tr>`).join("");
@@ -70,37 +70,37 @@ function draw(empty){const W=svg.clientWidth||600,H=svg.clientHeight||480;svg.se
   const over=L.length?L[L.length-1].y-(H-18):0;if(over>0)L.forEach(l=>l.y-=over);}
  labs.forEach(l=>{const ex=cx+(R+4)*Math.cos(l.m),ey=cy+(R+4)*Math.sin(l.m),kx=cx+(R+16)*Math.cos(l.m),tx=cx+l.side*(R+30);
   out+=`<polyline points="${ex},${ey} ${kx},${l.y} ${tx-l.side*4},${l.y}" fill="none" stroke="${css("--mut")}" stroke-width="1"/>`;
-  out+=`<text x="${tx}" y="${l.y-3}" text-anchor="${l.side>0?"start":"end"}" font-size="15" font-weight="600">${NAME[l.i]} آ· ${f(l.share,1)} %</text><text x="${tx}" y="${l.y+15}" text-anchor="${l.side>0?"start":"end"}" font-size="13" class="sub">${f(l.v,2)} MMSCFD</text>`;});
+  out+=`<text x="${tx}" y="${l.y-3}" text-anchor="${l.side>0?"start":"end"}" font-size="15" font-weight="600">${NAME[l.i]} · ${f(l.share,1)} %</text><text x="${tx}" y="${l.y+15}" text-anchor="${l.side>0?"start":"end"}" font-size="13" class="sub">${f(l.v,2)} MMSCFD</text>`;});
  const D=cur?cur.D:0;out+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="30" font-weight="700" style="font-family:'Sofia Sans Condensed',sans-serif">${f(D,1)}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="13" class="sub">MMSCFD total</text>`;
  svg.innerHTML=out;}
 svg.addEventListener("pointermove",e=>{const p=e.target.closest("path.seg");if(!p||!cur||!cur.r){tip.style.opacity=0;return;}const R=rows()[+p.dataset.i],b=svg.parentElement.getBoundingClientRect();
- tip.textContent=`${R.n}: ${f(R.F,2)} MMSCFD, ${f(R.share,1)} %, ${f(R.p,3)} % Hâ‚‚, ${f(R.load,0)} % load`;tip.style.left=Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth-4)+"px";tip.style.top=(e.clientY-b.top+12)+"px";tip.style.opacity=1;});
+ tip.textContent=`${R.n}: ${f(R.F,2)} MMSCFD, ${f(R.share,1)} %, ${f(R.p,3)} % H₂, ${f(R.load,0)} % load`;tip.style.left=Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth-4)+"px";tip.style.top=(e.clientY-b.top+12)+"px";tip.style.opacity=1;});
 svg.addEventListener("pointerleave",()=>tip.style.opacity=0);
 const ro=new ResizeObserver(()=>draw(!cur||!cur.r));ro.observe(svg);
 function mini(vals,cost){const W=200,c=W/2,R=92,r0=58,tot=vals.reduce((a,b)=>a+b,0);let a=-Math.PI/2,o="";
  vals.forEach((v,i)=>{if(v<=1e-6)return;const da=v/tot*Math.PI*2,full=da>=Math.PI*2-1e-6,a1=a+da-(full?1e-4:0),L=da>Math.PI?1:0,P=(rr,t)=>`${c+rr*Math.cos(t)},${c+rr*Math.sin(t)}`;
   o+=`<path fill="var(${VAR[NAME[i]]})" d="M${P(R,a)}A${R},${R} 0 ${L} 1 ${P(R,a1)}L${P(r0,a1)}A${r0},${r0} 0 ${L} 0 ${P(r0,a)}Z"><title>${NAME[i]}: ${f(v,2)} MMSCFD, ${f(v/tot*100,1)} %</title></path>`;a+=da;});
- return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Option split">${o}<text x="${c}" y="${c-2}" text-anchor="middle" font-size="22" font-weight="700" style="font-family:'Sofia Sans Condensed',sans-serif">${f(cost,3)}</text><text x="${c}" y="${c+16}" text-anchor="middle" font-size="11" style="fill:var(--mut)">$/kg Hâ‚‚</text></svg>`;}
+ return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Option split">${o}<text x="${c}" y="${c-2}" text-anchor="middle" font-size="22" font-weight="700" style="font-family:'Sofia Sans Condensed',sans-serif">${f(cost,3)}</text><text x="${c}" y="${c+16}" text-anchor="middle" font-size="11" style="fill:var(--mut)">$/kg H₂</text></svg>`;}
 function describe(o){const on=NAME.filter(n=>o.split[n]);
  if(o.force){const[n,s]=o.force;return `${n} held at its ${s==="hi"?"maximum":"minimum"} load (${on.join(", ")} running)`;}
  const off=NAME.filter(n=>!o.split[n]);return `Runs ${on.join(" + ")}`+(off.length?`; ${off.join(", ")} off`:"");}
 function renderSug(){const box=$("sug");
  if(!cur||!cur.r){box.innerHTML=`<p class="hint">No answer at the target, so no suggestion.</p>`;return;}
- if(sug===undefined){box.innerHTML=`<p class="hint">Checking higher purities at ${f(cur.D,1)} MMSCFDâ€¦</p>`;return;}
+ if(sug===undefined){box.innerHTML=`<p class="hint">Checking higher purities at ${f(cur.D,1)} MMSCFD…</p>`;return;}
  if(!sug){box.innerHTML=`<p class="hint">No higher purity costs less at ${f(cur.D,1)} MMSCFD. The target ${f(cur.T,2)} % is already the cheapest from here up.</p>`;return;}
  const D=cur.D,o=sug.r,vals=NAME.map(n=>o.split[n]?o.split[n].F:0),dc=cur.r.cost-o.cost;
- box.innerHTML=`<div class="sug">${mini(vals,o.cost)}<div><p><b>${f(sug.T,2)} %</b> purity costs <b>${f(o.cost,dc<0.001?4:3)} $/kg</b>, which is <span class="save">${f(dc,dc<0.001?4:3)} $/kg less (âˆ’${f(dc/cur.r.cost*100,dc/cur.r.cost<0.001?2:1)} %)</span> than the target ${f(cur.T,2)} %.</p>
-  <ul>${NAME.map(n=>`<li><span><span class="sw" style="background:var(${VAR[n]})"></span>${n}</span><span>${o.split[n]?`${f(o.split[n].F,2)} MMSCFD آ· ${f(o.split[n].F/D*100,1)} % آ· ${f(o.split[n].p,3)} % Hâ‚‚`:"off"}</span></li>`).join("")}</ul>
+ box.innerHTML=`<div class="sug">${mini(vals,o.cost)}<div><p><b>${f(sug.T,2)} %</b> purity costs <b>${f(o.cost,dc<0.001?4:3)} $/kg</b>, which is <span class="save">${f(dc,dc<0.001?4:3)} $/kg less (−${f(dc/cur.r.cost*100,dc/cur.r.cost<0.001?2:1)} %)</span> than the target ${f(cur.T,2)} %.</p>
+  <ul>${NAME.map(n=>`<li><span><span class="sw" style="background:var(${VAR[n]})"></span>${n}</span><span>${o.split[n]?`${f(o.split[n].F,2)} MMSCFD · ${f(o.split[n].F/D*100,1)} % · ${f(o.split[n].p,3)} % H₂`:"off"}</span></li>`).join("")}</ul>
   <button type="button" id="useSug">Use ${f(sug.T,2)} %</button></div></div>`;
  $("useSug").onclick=()=>{pR.value=pN.value=sug.T;update();};}
 function renderOpts(){const box=$("opts");
  if(!cur||!cur.r){box.innerHTML=`<div class="opt none">No split can meet this demand and purity.</div>`;return;}
- if(alts===null){box.innerHTML=[0,1,2].map(()=>`<div class="opt none">Finding other splitsâ€¦</div>`).join("");return;}
+ if(alts===null){box.innerHTML=[0,1,2].map(()=>`<div class="opt none">Finding other splits…</div>`).join("");return;}
  const D=cur.D,base=cur.r.cost;
  box.innerHTML=[0,1,2].map(i=>{const o=alts[i];if(!o)return `<div class="opt none">${i===0?"No other split meets this demand and purity.":"No more splits meet this demand and purity."}</div>`;
   const vals=NAME.map(n=>o.split[n]?o.split[n].F:0);
   return `<div class="opt"><h3>Option ${i+1}</h3><p class="d">${describe(o)}</p>${mini(vals,o.cost)}
-   <ul>${NAME.filter(n=>o.split[n]).map(n=>`<li><span><span class="sw" style="background:var(${VAR[n]})"></span>${n}</span><span>${f(o.split[n].F,2)} MMSCFD آ· ${f(o.split[n].F/D*100,1)} %</span></li>`).join("")}
+   <ul>${NAME.filter(n=>o.split[n]).map(n=>`<li><span><span class="sw" style="background:var(${VAR[n]})"></span>${n}</span><span>${f(o.split[n].F,2)} MMSCFD · ${f(o.split[n].F/D*100,1)} %</span></li>`).join("")}
    <li><span>Cost vs minimum</span><span class="more">+${f(o.cost-base,3)} $/kg (+${f((o.cost/base-1)*100,1)} %)</span></li></ul></div>`;}).join("");}
 $("copy").addEventListener("click",async()=>{const R=rows();if(!R)return;const t=["Unit\tFlow (MMSCFD)\tPurity (mol %)\tShare (%)\tLoad (%)\tCost ($/kg H2)",...R.map(r=>r.on?[r.n,f(r.F,2),f(r.p,3),f(r.share,1),f(r.load,1),f(r.c,3)].join("\t"):`${r.n}\toff`),`Total\t${f(cur.D,2)}\t${f(cur.T,3)}\t100.0\t\t${f(cur.r.cost,3)}`].join("\n");
  try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied";}catch(e){$("copy").textContent="Copy failed";}setTimeout(()=>$("copy").textContent="Copy table",1500);});
