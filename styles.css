@@ -17,7 +17,17 @@ input[type=range]{flex:1;height:44px;accent-color:var(--ink);cursor:pointer}
 input[type=number]{width:96px;font:16px "Instrument Sans",sans-serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hint{font-size:13px;color:var(--mut);margin:2px 0 0}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin:4px 0 14px}
+.pri{display:grid;justify-items:end;gap:2px}
+.toggle{display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;min-height:44px}
+.toggle small{font-size:13px;font-weight:500;color:var(--mut);min-width:2.4em;text-align:end}
+.toggle input{appearance:none;width:54px;height:30px;margin:0;border-radius:15px;background:var(--line);position:relative;cursor:pointer;transition:background .2s}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.toggle input:checked{background:var(--bio)}
+.toggle input:checked::after{transform:translateX(24px)}
+.pri .hint{margin:0;text-align:end;max-width:42ch}
+@media(max-width:600px){.pri{justify-items:start}.pri .hint{text-align:start}}
 button{font:500 14px "Instrument Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--ink)}
 .kpis{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:8px}
@@ -69,4 +79,20 @@ details ul{padding-left:18px;margin:8px 0}
 .sug ul{list-style:none;padding:0;margin:8px 0;font-variant-numeric:tabular-nums;max-width:460px}.sug li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
 .sug p{margin:0}.save{color:var(--acc);font-weight:600}
 @media(max-width:600px){.sug{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* SMR priority trade-off panel under the KPIs */
+#trade{display:grid;margin-top:16px}
+.trade{background:var(--zone);border-radius:10px;padding:12px 14px;font-size:14px}
+.trade h3{font:700 18px/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 6px}
+.trade ul{list-style:none;margin:0 0 8px;padding:0;font-variant-numeric:tabular-nums}
+.trade li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.trade li.now span:first-child{font-weight:600}
+.trade p{margin:0;color:var(--mut)}.trade b{color:var(--ink)}
+/* results being recomputed stay visible, dimmed; new results fade in */
+#sug{display:grid}
+.sug.none{display:flex;align-items:center;justify-content:center;text-align:center;border-left-color:var(--line)}
+.sug.none p{max-width:60ch}
+@media(min-width:601px){.sug.none{min-height:252px}} /* as tall as a suggestion card, so switching between them moves nothing */
+.stale{opacity:.45;pointer-events:none;transition:opacity .15s}
+.in{animation:fadein .28s ease}
+@keyframes fadein{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

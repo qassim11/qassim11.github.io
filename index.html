@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>H2 network split</title>
+<title>Hydrogen network optimizer</title>
 <meta name="claude:search" content="Interactive pie chart of a hydrogen supply network made of an S-I plant, a Cu-Cl plant, a biomass plant and one SMR unit. Move the demand and purity sliders and the page re-runs the network optimizer in the browser, showing each unit's share, flow, purity, load and the blended cost per kg of hydrogen. Clean white report style with a large donut chart and a results table.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"></head><body>
 <div class="wrap">
-<h1 id="title">How the network meets the demand</h1>
-<p class="lead">Move the sliders. The page runs the network optimizer again in your browser. The chosen split has the minimum cost; three higher-cost alternatives appear at the bottom.</p>
+<h1>Hydrogen network optimizer</h1>
+<p class="lead">Move the sliders. The page runs the network optimizer again in your browser. The chosen split, with the minimum cost, comes first. Next is a higher purity that costs less, if there is one, then up to three other splits that meet the same demand and purity but cost more.</p>
 <div class="bar"><div class="grid">
   <div class="row"><label for="dR">H₂ demand <span>MMSCFD</span></label>
    <div class="in"><input type="range" id="dR" min="7" max="183" step="0.5" value="70"><input type="number" id="dN" min="7" max="183" step="0.5" value="70" aria-label="Demand, MMSCFD"></div></div>
   <div class="row"><label for="pR">Product purity <span>mol % H₂</span></label>
    <div class="in"><input type="range" id="pR" min="99.5" max="99.95" step="0.01" value="99.55"><input type="number" id="pN" min="99.5" max="99.95" step="0.01" value="99.55" aria-label="Purity, mol %"></div>
    <p class="hint" id="range"></p></div>
- </div><div class="presets" id="presets"></div></div>
+ </div><div class="tools"><div class="presets" id="presets"></div>
+  <div class="pri"><label class="toggle" for="pri">SMR priority <small id="priState" aria-hidden="true">ON</small><input type="checkbox" id="pri" role="switch" checked aria-describedby="priHint"></label>
+   <p class="hint" id="priHint"></p></div></div></div>
 <section class="sec best" aria-label="Minimum cost">
 <h2>Chosen split: minimum cost</h2>
 <div class="main">
- <div><div class="kpis" id="kpis"></div><p class="status" id="status" aria-live="polite"></p></div>
+ <div><div class="kpis" id="kpis"></div><div id="trade" aria-live="polite"></div><p class="status" id="status" aria-live="polite"></p></div>
  <div class="chart"><svg id="pie" role="img" aria-label="Share of each unit"></svg><div class="tip" id="tip"></div><div class="legend" id="legend"></div></div>
 </div>
-<table class="stack" id="tbl"><thead><tr><th>Unit</th><th>Flow (MMSCFD)</th><th>Purity (mol %)</th><th>Share (%)</th><th>Load (% of capacity)</th><th>Cost ($/kg H₂)</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
-<div class="foot"><span class="hint">Flows are total gas at 60 °F, 1 atm. Share is by gas flow, as in the Python pie.</span><button id="copy" type="button">Copy table</button></div>
+<div id="tblBox"><table class="stack" id="tbl"><thead><tr><th>Unit</th><th>Flow (MMSCFD)</th><th>Purity (mol %)</th><th>Share (%)</th><th>Load (% of capacity)</th><th>Cost ($/kg H₂)</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="foot"><span class="hint">Flows are total gas at 60 °F, 1 atm. Share is by gas flow.</span><button id="copy" type="button">Copy table</button></div>
 </section>
 <section class="sec" aria-label="Higher purity suggestion" id="sugSec"><h2>Suggestion: higher purity, lower cost</h2><div id="sug"></div></section>
 <section class="sec" aria-label="Other options"><h2>Other options (higher cost)</h2><div class="opts" id="opts"></div></section>
@@ -31,4 +33,3 @@
 
 
 <script src="solver.js"></script><script src="app.js"></script></body></html>
-
