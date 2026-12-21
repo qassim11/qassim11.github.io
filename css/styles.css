@@ -107,5 +107,7 @@ details ul{padding-left:18px;margin:8px 0}
 .tabs .tab:hover{color:var(--ink);border-color:var(--line)}
 .tabs .tab.active{color:var(--ink);border-bottom-color:var(--acc)}
 .tab-panel[hidden]{display:none}
-.tab-frame{display:block;width:100%;height:calc(100vh - 180px);min-height:720px;border:0;background:var(--bg)}
+.tab-frame{display:block;width:100%;height:1000px;min-height:720px;border:0;background:var(--bg);overflow:hidden}
 .optimizer-page{padding-top:20px}
+.tab-frame, .tab-frame html, .tab-frame body{overflow:hidden}
+.optimizer-page .bar{position:static}
