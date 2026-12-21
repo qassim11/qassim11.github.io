@@ -18,8 +18,12 @@ a biomass plant and one SMR unit, and shows:
 | `js/app.js` | Page logic: sliders, workers, charts, tables |
 | `js/solver.js` | The optimizer; runs in Web Workers (and on the page as a fallback) |
 | `pages/optimizer.html` | Standalone Hydrogen network optimizer tab |
-| `pages/runs_3D.html` | 3D optimization-runs report |
-| `js/runs_3D.js` | Plotly chart data and layout |
+| `pages/SI_runs_3D.html` | S-I 3D optimization-runs report |
+| `pages/Cu_Cl_runs_3D.html` | Cu-Cl 3D optimization-runs report |
+| `pages/Biomass_runs_3D.html` | Biomass 3D optimization-runs report |
+| `js/SI_runs_3D.js` | S-I Plotly chart data and layout |
+| `js/Cu_Cl_runs_3D.js` | Cu-Cl Plotly chart data and layout |
+| `js/Biomass_runs_3D.js` | Biomass Plotly chart data and layout |
 | `js/plotly.js` | Embedded Plotly visualization library |
 
 No build step and no dependencies. Fonts load from Google Fonts; without them the page falls back to system fonts.

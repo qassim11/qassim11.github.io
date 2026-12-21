@@ -9,13 +9,21 @@
 <div class="wrap">
 <nav class="tabs" aria-label="Report views">
   <button type="button" class="tab active" id="tabOptimizer" role="tab" aria-selected="true" aria-controls="optimizerTab">Optimizer</button>
-  <button type="button" class="tab" id="tabRuns" role="tab" aria-selected="false" aria-controls="runsTab">3D optimization runs</button>
+  <button type="button" class="tab" id="tabSI" role="tab" aria-selected="false" aria-controls="siTab">S-I 3D runs</button>
+  <button type="button" class="tab" id="tabCuCl" role="tab" aria-selected="false" aria-controls="cuclTab">Cu-Cl 3D runs</button>
+  <button type="button" class="tab" id="tabBiomass" role="tab" aria-selected="false" aria-controls="biomassTab">Biomass 3D runs</button>
 </nav>
 <div class="tab-panel" id="optimizerTab" role="tabpanel" aria-labelledby="tabOptimizer">
   <iframe class="tab-frame" title="Hydrogen network optimizer" src="pages/optimizer.html" scrolling="no"></iframe>
 </div>
-<section class="tab-panel" id="runsTab" role="tabpanel" aria-labelledby="tabRuns" hidden>
-  <iframe class="tab-frame" title="3D optimization runs" src="pages/runs_3D.html" scrolling="no"></iframe>
+<section class="tab-panel" id="siTab" role="tabpanel" aria-labelledby="tabSI" hidden>
+  <iframe class="tab-frame" title="S-I 3D optimization runs" src="pages/SI_runs_3D.html" scrolling="no"></iframe>
+</section>
+<section class="tab-panel" id="cuclTab" role="tabpanel" aria-labelledby="tabCuCl" hidden>
+  <iframe class="tab-frame" title="Cu-Cl 3D optimization runs" src="pages/Cu_Cl_runs_3D.html" scrolling="no"></iframe>
+</section>
+<section class="tab-panel" id="biomassTab" role="tabpanel" aria-labelledby="tabBiomass" hidden>
+  <iframe class="tab-frame" title="Biomass 3D optimization runs" src="pages/Biomass_runs_3D.html" scrolling="no"></iframe>
 </section>
 </div>
 <script src="js/tabs.js"></script>
