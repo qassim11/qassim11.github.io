@@ -14,15 +14,19 @@ a biomass plant and one SMR unit, and shows:
 | File | What it does |
 |---|---|
 | `index.html` | Page layout |
-| `styles.css` | Styling (light and dark theme) |
-| `app.js` | Page logic: sliders, workers, charts, tables |
-| `solver.js` | The optimizer; runs in Web Workers (and on the page as a fallback) |
+| `css/styles.css` | Styling (light and dark theme) |
+| `js/app.js` | Page logic: sliders, workers, charts, tables |
+| `js/solver.js` | The optimizer; runs in Web Workers (and on the page as a fallback) |
+| `pages/optimizer.html` | Standalone Hydrogen network optimizer tab |
+| `pages/runs_3D.html` | 3D optimization-runs report |
+| `js/runs_3D.js` | Plotly chart data and layout |
+| `js/plotly.js` | Embedded Plotly visualization library |
 
 No build step and no dependencies. Fonts load from Google Fonts; without them the page falls back to system fonts.
 
 ## Put it online with GitHub Pages
 
-1. Put the four files at the top level of a GitHub repository (or push this folder).
+1. Push the repository folder, including `index.html`, `css/`, `js/`, and `pages/`.
 2. In the repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
    branch `main`, folder `/ (root)`, then **Save**.
 3. After a minute the site is at `https://<your-user-name>.github.io/<repository-name>/`.

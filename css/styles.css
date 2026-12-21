@@ -96,3 +96,16 @@ details ul{padding-left:18px;margin:8px 0}
 .in{animation:fadein .28s ease}
 @keyframes fadein{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.back-link{margin:0 0 16px}
+.back-link a,.chart-link{color:var(--ink);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.chart-link{display:inline-block;margin-left:8px}
+.chart-section{background:var(--zone);border-radius:12px;padding:12px}
+.plot-chart{width:100%;height:min(720px,72vh);min-height:520px}
+@media(max-width:600px){.plot-chart{height:520px;min-height:520px}.chart-section{padding:4px}.chart-link{margin:8px 0 0}}
+.tabs{display:flex;gap:6px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs .tab{border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:transparent;color:var(--mut);padding:8px 14px}
+.tabs .tab:hover{color:var(--ink);border-color:var(--line)}
+.tabs .tab.active{color:var(--ink);border-bottom-color:var(--acc)}
+.tab-panel[hidden]{display:none}
+.tab-frame{display:block;width:100%;height:calc(100vh - 180px);min-height:720px;border:0;background:var(--bg)}
+.optimizer-page{padding-top:20px}

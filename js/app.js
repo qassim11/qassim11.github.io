@@ -16,7 +16,7 @@ function runLocal(m){let r=null,error=null;const pri=m.pri!==false;
  try{r=m.kind==="alt"?{picks:alternatives(m.D,m.T,m.opt,pri),cands:[],tasks:[]}:m.kind==="force"?runSteps(altForcedSteps(m.D,m.T,m.opt,pri,m.tasks))
   :m.kind==="hi"?higherPurity(m.D,m.T,m.opt,m.hi,pri):optimize(m.D,m.T,24,pri);}catch(err){error=String(err&&err.message||err);}
  return{...m,r,error};}
-let worker=null,w2=null;try{worker=new Worker("solver.js");}catch(e){}try{w2=new Worker("solver.js");}catch(e){}
+let worker=null,w2=null;try{worker=new Worker("../js/solver.js");}catch(e){}try{w2=new Worker("../js/solver.js");}catch(e){}
 let busy=false,pending=null,reqId=0,cur=null,alts=null,sug=undefined,shown=[0,0,0,0],last1=null;
 // The suggestion search starts with the main job (same id), so its result can arrive before or after the chosen split: kept in hiRes.
 let busy2=false,pend2=null,last2=null,hiRes=null;
@@ -30,7 +30,7 @@ function post(m){last1=m;if(worker)worker.postMessage(m);else setTimeout(()=>don
 // part 2 of the other options: the held-load tasks are split over the pool; fjob collects the replies for the current split
 let pool=null,fjob=null;
 function getPool(){if(pool)return pool;pool=[];if(!worker)return pool;
- for(let i=0;i<2;i++){try{const w=new Worker("solver.js");w.onmessage=e=>e.data.kind==="cmp"?cmpDone(e.data):forceDone(e.data);w.onerror=e=>{e.preventDefault();dropPool();};pool.push(w);}catch(e){}}
+ for(let i=0;i<2;i++){try{const w=new Worker("../js/solver.js");w.onmessage=e=>e.data.kind==="cmp"?cmpDone(e.data):forceDone(e.data);w.onerror=e=>{e.preventDefault();dropPool();};pool.push(w);}catch(e){}}
  return pool;}
 function dropPool(){for(const w of pool||[])w.terminate();pool=[]; // a pool worker failed: redo the held-load work on worker 1
  if(fjob){fjob.got=[];fjob.left=1;post({...fjob.base,kind:"force",tasks:fjob.tasks});}
